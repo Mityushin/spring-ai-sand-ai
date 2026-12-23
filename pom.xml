@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>io.github.mityushin</groupId>
   <artifactId>spring-ai-sand-ai</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>0.1.0</version>
   <name>Spring AI Sand AI</name>
   <description>Spring AI integration for Sand AI video generation</description>
   <url>https://github.com/Mityushin/spring-ai-sand-ai</url>
@@ -24,7 +24,7 @@
     <connection>scm:git:https://github.com/Mityushin/spring-ai-sand-ai.git</connection>
     <developerConnection>scm:git:ssh://git@github.com/Mityushin/spring-ai-sand-ai.git</developerConnection>
     <url>https://github.com/Mityushin/spring-ai-sand-ai</url>
-    <tag>HEAD</tag>
+    <tag>v0.1.0</tag>
   </scm>
   <properties>
     <central.skipUpload>false</central.skipUpload>
@@ -35,12 +35,12 @@
     <dependency>
       <groupId>io.github.mityushin</groupId>
       <artifactId>spring-ai-model-video</artifactId>
-      <version>0.1.0-SNAPSHOT</version>
+      <version>0.1.0</version>
     </dependency>
     <dependency>
       <groupId>io.github.mityushin</groupId>
       <artifactId>sand-ai-java-sdk</artifactId>
-      <version>0.1.0-SNAPSHOT</version>
+      <version>0.1.0</version>
     </dependency>
     <dependency>
       <groupId>org.springframework.ai</groupId>

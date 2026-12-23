@@ -20,18 +20,4 @@ jobs:
           cache: maven
       - name: Check POM format
         run: python3 tools/format_pom.py --check
-      - uses: actions/checkout@v4
-        with:
-          repository: Mityushin/sand-ai-java-sdk
-          ref: 7b6d51b3d274a0d86076cb8d9ad7680f9e90d187
-          path: .dependencies/sand-ai-java-sdk
-          persist-credentials: false
-      - run: mvn -B -ntp -f .dependencies/sand-ai-java-sdk/pom.xml install
-      - uses: actions/checkout@v4
-        with:
-          repository: Mityushin/spring-ai-model-video
-          ref: d8baacfc5a10194b5841079b5ed340d807979d77
-          path: .dependencies/spring-ai-model-video
-          persist-credentials: false
-      - run: mvn -B -ntp -f .dependencies/spring-ai-model-video/pom.xml install
       - run: mvn -B -ntp verify

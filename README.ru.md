@@ -4,21 +4,13 @@
 
 ## Установка
 
-Из каталога spring-ai-sand-ai выполните:
-
-```sh
-mvn -f ../spring-ai-model-video/pom.xml install
-mvn -f ../sand-ai-java-sdk/pom.xml install
-mvn install
-```
-
-Добавьте в приложение:
+Maven загрузит sand-ai-java-sdk и spring-ai-model-video версии `0.1.0` из Maven Central. Добавьте зависимость в приложение.
 
 ```xml
 <dependency>
   <groupId>io.github.mityushin</groupId>
   <artifactId>spring-ai-sand-ai</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>0.1.0</version>
 </dependency>
 ```
 
