@@ -1,0 +1,76 @@
+{
+  "properties": [
+    {
+      "name": "spring.ai.sand-ai.enabled",
+      "type": "java.lang.Boolean",
+      "defaultValue": true
+    },
+    {
+      "name": "spring.ai.sand-ai.api-key",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "spring.ai.sand-ai.base-url",
+      "type": "java.lang.String",
+      "defaultValue": "https://api.sand.ai"
+    },
+    {
+      "name": "spring.ai.sand-ai.timeout",
+      "type": "java.time.Duration",
+      "defaultValue": "5m"
+    },
+    {
+      "name": "spring.ai.sand-ai.video.enabled",
+      "type": "java.lang.Boolean",
+      "defaultValue": true
+    },
+    {
+      "name": "spring.ai.sand-ai.video.options.api",
+      "type": "io.github.mityushin.springai.sandai.SandAiVideoOptions$Api",
+      "defaultValue": "NATIVE"
+    },
+    {
+      "name": "spring.ai.sand-ai.video.options.model",
+      "type": "java.lang.String",
+      "defaultValue": "magi-2"
+    },
+    {
+      "name": "spring.ai.sand-ai.video.options.duration",
+      "type": "java.lang.Integer",
+      "defaultValue": 5
+    },
+    {
+      "name": "spring.ai.sand-ai.video.options.aspect-ratio",
+      "type": "java.lang.String",
+      "defaultValue": "16:9"
+    },
+    {
+      "name": "spring.ai.sand-ai.video.options.resolution",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "spring.ai.sand-ai.video.options.enhance-prompt",
+      "type": "java.lang.Boolean"
+    },
+    {
+      "name": "spring.ai.sand-ai.video.options.generate-audio",
+      "type": "java.lang.Boolean"
+    },
+    {
+      "name": "spring.ai.sand-ai.video.options.seed",
+      "type": "java.lang.Long"
+    },
+    {
+      "name": "spring.ai.sand-ai.video.options.safety-identifier",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "spring.ai.sand-ai.video.options.omni-reference-task-type",
+      "type": "java.lang.String"
+    },
+    {
+      "name": "spring.ai.sand-ai.video.options.references",
+      "type": "java.util.List<io.github.mityushin.springai.sandai.SandAiVideoOptions$Reference>"
+    }
+  ]
+}
