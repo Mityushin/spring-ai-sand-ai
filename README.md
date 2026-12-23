@@ -2,40 +2,48 @@
 
 [Русская документация](README.ru.md)
 
-An unofficial Spring AI adapter for Sand AI video generation. Requires Java 17+, Spring AI 2.0.3 and Spring Boot 4.1.3. This project is independent of Sand AI and Spring.
+An unofficial Spring AI adapter for Sand AI video generation. Requires Java 17+ and Spring AI 2.0.3. This project is independent of Sand AI and Spring.
 
 ## Installation
 
 Maven resolves [Sand AI Java SDK](https://github.com/Mityushin/sand-ai-java-sdk) and [Spring AI Video Model](https://github.com/Mityushin/spring-ai-model-video) at version `0.1.0` from Maven Central.
 
+Run `mvn install` in the repository root to use this development version. The published 0.1.0 release still registers beans automatically.
+
 ```xml
 <dependency>
   <groupId>io.github.mityushin</groupId>
   <artifactId>spring-ai-sand-ai</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0-SNAPSHOT</version>
 </dependency>
 ```
 
-## Spring Boot
+## Manual configuration
 
-Set `SAND_API_KEY` in the server environment. The following application.yml shows the defaults:
+Set SAND_API_KEY in the environment. Use `new SandAiVideoModel(SandClient.fromEnv())` directly or register beans in your application. The library does not bind `spring.ai.sand-ai.*` properties.
 
-```yaml
-spring:
-  ai:
-    sand-ai:
-      api-key: ${SAND_API_KEY}
-      base-url: https://api.sand.ai
-      timeout: 5m
-      video:
-        options:
-          api: native
-          model: magi-2
-          duration: 5
-          aspect-ratio: "16:9"
+```java
+import ai.sand.SandClient;
+import io.github.mityushin.springai.sandai.SandAiVideoModel;
+import io.github.mityushin.springai.sandai.SandAiVideoOptions;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration(proxyBeanMethods = false)
+class SandConfig {
+    @Bean
+    SandClient sandClient() {
+        return SandClient.fromEnv();
+    }
+
+    @Bean
+    SandAiVideoModel sandAiVideoModel(SandClient client) {
+        var defaults = SandAiVideoOptions.builder()
+            .model("magi-2").duration(5).aspectRatio("16:9").build();
+        return new SandAiVideoModel(client, defaults);
+    }
+}
 ```
-
-Auto-configuration supplies a `SandClient` and a `SandAiVideoModel` unless you provide your own beans. Set `spring.ai.sand-ai.enabled=false` to disable both or `spring.ai.sand-ai.video.enabled=false` to keep only the SDK client. Outside Boot, use `new SandAiVideoModel(ai.sand.SandClient.fromEnv())`.
 
 ## Video generation
 
@@ -66,7 +74,7 @@ class VideoService {
 
 Each call submits one potentially billable job. Save the task ID and selected API. Poll with a delay and a deadline until `isTerminal()` returns true. On success use `getUrl()`. On failure inspect `getErrorCode()` and `SandAiVideo.error()`. The provider response is available through `generation()` or `arkTask()`.
 
-Request options override application defaults. Media references accept URLs or uploaded asset IDs. A supplied list replaces the default references.
+Request options override model defaults. Media references accept URLs or uploaded asset IDs. A supplied list replaces the default references.
 
 ## Ark and asynchronous requests
 
