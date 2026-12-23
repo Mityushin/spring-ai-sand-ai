@@ -87,3 +87,9 @@ var job = model.callAsync(new VideoPrompt("Move slowly forward", options))
 The future completes after submission. Use `pollJobResultAsync(video)` for a single status check. Inject `ai.sand.SandClient` for uploads, balance and offline batches. Tests use a local HTTP server.
 
 Licensed under the [MIT License](LICENSE).
+
+## Development
+
+Run `mvn verify` to check Java formatting, run tests and build the binary, source and Javadoc JARs. Use `mvn spring-javaformat:apply` to format Java and `python3 tools/format_pom.py --check` to check the POM.
+
+The optional `release` profile requires release versions, GPG signing and Maven Central credentials. Normal builds do not publish artifacts.
