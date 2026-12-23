@@ -6,13 +6,13 @@
 
 Maven загрузит sand-ai-java-sdk и spring-ai-model-video версии `0.1.0` из Maven Central. Добавьте зависимость в приложение.
 
-Для этой версии выполните `mvn install` в корне проекта. Опубликованная версия 0.1.0 по-прежнему регистрирует бины автоматически.
+В версии 0.2.0 удалена автоконфигурация Spring Boot. При переходе с 0.1.0 зарегистрируйте клиент и модель вручную по примеру ниже.
 
 ```xml
 <dependency>
   <groupId>io.github.mityushin</groupId>
   <artifactId>spring-ai-sand-ai</artifactId>
-  <version>0.2.0-SNAPSHOT</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 

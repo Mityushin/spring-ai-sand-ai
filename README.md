@@ -8,13 +8,13 @@ An unofficial Spring AI adapter for Sand AI video generation. Requires Java 17+ 
 
 Maven resolves [Sand AI Java SDK](https://github.com/Mityushin/sand-ai-java-sdk) and [Spring AI Video Model](https://github.com/Mityushin/spring-ai-model-video) at version `0.1.0` from Maven Central.
 
-Run `mvn install` in the repository root to use this development version. The published 0.1.0 release still registers beans automatically.
+When upgrading from 0.1.0, register the client and model explicitly as shown below. Version 0.2.0 removes Spring Boot auto-configuration.
 
 ```xml
 <dependency>
   <groupId>io.github.mityushin</groupId>
   <artifactId>spring-ai-sand-ai</artifactId>
-  <version>0.2.0-SNAPSHOT</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 
